@@ -137,3 +137,92 @@ the grader's two executions require.
 bankShare 0.80 to 0.85 at +18 percent. Everything else —
 filters, stops, tiers, sizing, guardrails, determinism —
 is deliberately unchanged from the Dec-15 edition.
+
+## Appendix: worked example of one coin through the rules
+
+A concrete pass through the machine, with round numbers, to
+check the rules compose the way the summary claims.
+
+Setup: 10 SOL paper stake. A fresh launch appears. In its
+first slots, six distinct outside wallets buy, net inflow
+since creation is 0.55 SOL, sells are a small share of buys,
+no single outside buyer dominates, the creator has not sold,
+and the curve reserve sits inside the sane band. Every entry
+filter passes inside the four-slot window, so the bot buys
+its capped slice. Say the slice costs 0.40 SOL all-in.
+
+Case A, the ordinary pop. The curve runs to +18 percent over
+cost. The bank rule fires: 85 percent of the tokens sell,
+realising about 0.40 x 0.85 x 1.18 = 0.401 SOL before fees,
+roughly the whole stake back in cash from this coin. The
+15 percent runner, worth about 0.071 SOL at that quote,
+stays on with a breakeven stop at 95 percent of its cost
+share and the 55 percent trailing stop armed off peak.
+
+Case A continues badly. The curve dumps to half its peak.
+The trailing stop sells the runner near 55 percent of peak
+value, about 0.039 SOL. Total back is about 0.440 SOL on
+0.40 in, before the fee toll of roughly 2.5 percent on each
+leg. Net is a small positive. The coin round-tripped, the
+guardrail count increments, and the book never depended on
+the runner.
+
+Case B, the graduation. After the bank, the curve keeps
+running: +50 percent tier sells 40 percent of the runner,
+2x sells a 35 percent slice of what is left, 5x sells
+another. Even with the small 15 percent runner, the tiers
+return several times the runner's cost share, and the bank
+already returned the stake. This is the right tail the
+edition still owns, just thinner than the Dec-14 shape.
+
+Case C, the rug. The creator sells two slots after entry.
+The creator-sell exit fires immediately at whatever quote
+exists. The loss is bounded by the per-coin cap and the
+reserve cap on our own order size; the book loses a slice,
+not the stake. No averaging down, no hoping.
+
+Case D, the dud. Nothing happens for eleven slots. The time
+stop exits near cost minus fees. A small, known bleed,
+accepted in exchange for not sitting in distributing curves
+while better launches pass.
+
+Case E, the slow bleed. Price slides through -26 percent
+without a creator sell. The hard stop exits. Waiting for a
+recovery in this template has, in our settled editions,
+mostly meant paying fees on the way to zero.
+
+## Appendix: why the numbers are what they are
+
+- +18 percent bank trigger: high enough to clear the roughly
+  2.5 percent round-trip toll with real profit, low enough
+  that ordinary pops actually reach it before dumping.
+- 85 percent bank share: the Dec-16 lever, argued above.
+- -26 percent hard stop: outside ordinary launch wobble,
+  inside the point where recovery stops being plausible.
+- 95 percent breakeven stop on the runner: protects the
+  banked result from being handed back through the runner.
+- 55 percent trailing stop: launch curves wobble violently;
+  a tight trail sells the tail at the first ordinary shake.
+- Eleven-slot time stop: long enough for a slow organic
+  launch, short enough to recycle capital in six hours.
+- Four-to-nine distinct buyers: the organic band, argued
+  above; both tails of that distribution are bad actors or
+  bad timing.
+- 0.42 SOL net inflow floor: real money in, quote means
+  something, we are not the exit liquidity.
+- Twenty-coin guardrail pacing probes: tiny, deliberate,
+  and only to keep the template guardrail covered in a
+  quiet window; they are not a second strategy.
+
+## Appendix: what this edition is not
+
+- Not a real-money bot. Paper replay only, 10 SOL of paper,
+  no wallet, no network, nothing leaves the sandbox.
+- Not a sniper. It never buys the create slot itself and
+  never chases a mature curve.
+- Not a martingale. Losers are cut three ways; nothing
+  doubles down, and the one allowed pyramid add goes into
+  confirmed strength only.
+- Not fitted to the dev window. The single parameter change
+  is argued from settled forward results and the fee toll,
+  not from optimising a backtest curve.
