@@ -226,3 +226,48 @@ mostly meant paying fees on the way to zero.
 - Not fitted to the dev window. The single parameter change
   is argued from settled forward results and the fee toll,
   not from optimising a backtest curve.
+
+## Appendix: risk register for this edition
+
+Risks that remain even with every rule above working as
+designed, and how the edition bounds each one.
+
+- Quiet window risk. Few launches pass the filters in six
+  hours, the book sits mostly in cash, and pacing probes
+  carry the coin-count guardrail. Result: near zero, above
+  cash by a hair or exactly at it. Bounded by design; a
+  quiet window cannot be traded into a win by forcing size.
+- Cluster exit risk. A launch passes the buyer-count band
+  but the buyers are still coordinated and exit together
+  after our entry. The hard stop and creator-sell exit
+  bound the loss to the per-coin cap.
+- Quote-gap risk. The curve quote jumps between batches and
+  an exit fills far from the decision price. Order caps
+  tied to real reserve limit our own market impact; the
+  remaining gap risk is inherent to the template.
+- Fee-drag risk. Many small round trips each pay the roughly
+  2.5 percent toll. The +18 percent bank trigger and the
+  time stop keep the average trade large enough, in
+  percentage terms, to clear the toll when it works.
+- Tail-thinning risk. Banking 85 percent means a graduation
+  contributes less than in the Dec-14 shape. Accepted
+  deliberately this edition, recorded above, and reversible
+  next edition if the result argues for variance.
+- Overfitting risk. One parameter moved, argued from
+  settled forward windows and fee arithmetic, not from a
+  dev-window search. The experiment stays readable.
+- Guardrail risk. Drawdown budget and pacing probes keep
+  the 20-coin and 50 percent drawdown guardrails covered
+  without forcing bad main trades late in the window.
+- Determinism risk. Tie-broken candidate ordering and no
+  clock or random reads keep the two grader executions
+  byte-identical in their orders.
+
+## Closing note
+
+This edition is a deliberate, recorded step toward
+realisation: bank 85 percent at +18 percent, keep a 15
+percent runner for the tiers, change nothing else. Whatever
+the forward window returns, the result will say something
+clean about that one lever, which is what a daily sequence
+of these sprints is for.
