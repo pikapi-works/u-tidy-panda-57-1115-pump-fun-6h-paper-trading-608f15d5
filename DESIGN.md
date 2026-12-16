@@ -271,3 +271,13 @@ percent runner for the tiers, change nothing else. Whatever
 the forward window returns, the result will say something
 clean about that one lever, which is what a daily sequence
 of these sprints is for.
+
+## Final check before submission
+
+- Entry filters unchanged from Dec-15: yes, deliberately.
+- Exits unchanged except bankShare 0.85: yes.
+- Guardrails: 20-coin pacing and drawdown budget intact.
+- Determinism: no clock, no random, no I/O in the strategy.
+- Paper only: 10 SOL paper stake, no wallet, no network.
+- One lever moved, reason recorded, result will be readable
+  against the Dec-14 and Dec-15 editions either way.
